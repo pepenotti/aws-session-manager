@@ -1,0 +1,66 @@
+{
+  "manifest_version": 3,
+  "name": "AWS Session Manager",
+  "version": "1.0.0",
+  "description": "Manage multiple AWS IAM console sessions with one-click login, logout, and session status.",
+
+  "icons": {
+    "16":  "icons/icon16.png",
+    "48":  "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16":  "icons/icon16.png",
+      "48":  "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "AWS Session Manager"
+  },
+
+  "options_ui": {
+    "page": "src/options/options.html",
+    "open_in_tab": true
+  },
+
+  "background": {
+    "service_worker": "src/background/service-worker.js",
+    "type": "module"
+  },
+
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.console.aws.amazon.com/*",
+        "*://*.aws.amazon.com/console/*",
+        "*://signin.aws.amazon.com/*",
+        "*://*.signin.aws.amazon.com/*"
+      ],
+      "js": ["src/content/aws-scraper.js"],
+      "run_at": "document_idle"
+    }
+  ],
+
+  "permissions": [
+    "cookies",
+    "storage",
+    "scripting",
+    "tabs",
+    "webNavigation",
+    "alarms"
+  ],
+
+  "host_permissions": [
+    "*://aws.amazon.com/*",
+    "*://*.aws.amazon.com/*",
+    "*://signin.aws.amazon.com/*",
+    "*://*.signin.aws.amazon.com/*",
+    "*://*.console.aws.amazon.com/*"
+  ],
+
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none';"
+  }
+}

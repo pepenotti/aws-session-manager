@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AWS Session Manager — Settings</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+
+  <header class="page-header">
+    <div class="logo">
+      <img src="../../icons/icon48.png" alt="AWS Session Manager" width="32" height="32" />
+      <span>AWS Session Manager</span>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ── Passphrase section ──────────────────────────────────────────── -->
+    <section id="section-passphrase" class="card">
+      <h2>Master Passphrase</h2>
+      <p class="hint">
+        Your master passphrase encrypts stored IAM passwords.
+        It is never saved — you will be asked to enter it when the extension starts.
+      </p>
+
+      <div id="passphrase-setup" class="hidden">
+        <div class="field-row">
+          <label for="new-passphrase">New passphrase</label>
+          <input type="password" id="new-passphrase" autocomplete="new-password"
+                 placeholder="At least 8 characters" />
+        </div>
+        <div class="field-row">
+          <label for="confirm-passphrase">Confirm passphrase</label>
+          <input type="password" id="confirm-passphrase" autocomplete="new-password"
+                 placeholder="Re-enter passphrase" />
+        </div>
+        <div id="passphrase-error" class="error-msg hidden"></div>
+        <button id="btn-save-passphrase" class="btn btn-primary">Save passphrase</button>
+      </div>
+
+      <div id="passphrase-status" class="hidden">
+        <p class="success-msg">✓ Master passphrase is configured.</p>
+        <button id="btn-change-passphrase" class="btn btn-secondary">Change passphrase</button>
+        <button id="btn-remove-passphrase" class="btn btn-danger">Remove passphrase &amp; passwords</button>
+      </div>
+    </section>
+
+    <!-- ── Accounts section ───────────────────────────────────────────── -->
+    <section id="section-accounts" class="card">
+      <div class="section-header">
+        <h2>AWS Accounts</h2>
+        <button id="btn-add-account" class="btn btn-primary btn-sm">+ Add account</button>
+      </div>
+
+      <div id="account-list">
+        <!-- Populated by JS -->
+      </div>
+
+      <p id="no-accounts-hint" class="hint center hidden">
+        No accounts yet. Click "+ Add account" to get started.
+      </p>
+    </section>
+
+    <!-- ── Preferences section ────────────────────────────────────────── -->
+    <section id="section-prefs" class="card">
+      <h2>Preferences</h2>
+      <div class="field-row">
+        <label for="pref-key-idle">
+          Lock passphrase after
+          <input type="number" id="pref-key-idle" min="1" max="480" value="30" />
+          minutes of inactivity
+        </label>
+      </div>
+      <div class="field-row toggle-row">
+        <label>
+          <input type="checkbox" id="pref-autofill" checked />
+          Auto-fill credentials on login
+        </label>
+      </div>
+      <button id="btn-save-prefs" class="btn btn-primary btn-sm">Save preferences</button>
+      <span id="prefs-saved" class="inline-confirm hidden">Saved!</span>
+    </section>
+
+    <!-- ── Danger zone ────────────────────────────────────────────────── -->
+    <section id="section-danger" class="card danger-card">
+      <h2>Danger Zone</h2>
+      <p class="hint">This will permanently delete all accounts, passphrase, and settings.</p>
+      <button id="btn-reset" class="btn btn-danger">Reset extension</button>
+    </section>
+
+  </main>
+
+  <!-- ── Account modal ──────────────────────────────────────────────────── -->
+  <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true"
+       aria-labelledby="modal-title">
+    <div class="modal">
+      <h3 id="modal-title">Add account</h3>
+
+      <div class="field-row">
+        <label for="acct-name">Display name</label>
+        <input type="text" id="acct-name" placeholder="e.g. Production" maxlength="50" />
+      </div>
+      <div class="field-row">
+        <label for="acct-id">Account ID <span class="dim">(12 digits)</span></label>
+        <input type="text" id="acct-id" placeholder="123456789012" maxlength="12"
+               pattern="\d{12}" inputmode="numeric" />
+      </div>
+      <div class="field-row">
+        <label for="acct-username">IAM username</label>
+        <input type="text" id="acct-username" placeholder="john.doe" maxlength="64" />
+      </div>
+      <div class="field-row">
+        <label for="acct-password">
+          IAM password
+          <span class="dim" id="password-label-hint">(optional — stored encrypted)</span>
+        </label>
+        <input type="password" id="acct-password" autocomplete="new-password"
+               placeholder="Leave blank to skip" />
+      </div>
+      <div class="field-row">
+        <label for="acct-color">Color label</label>
+        <input type="color" id="acct-color" value="#e67e22" />
+      </div>
+
+      <div id="modal-error" class="error-msg hidden"></div>
+      <div id="modal-passphrase-row" class="field-row hidden">
+        <label for="modal-passphrase">Master passphrase <span class="dim">(needed to encrypt password)</span></label>
+        <input type="password" id="modal-passphrase" autocomplete="current-password"
+               placeholder="Enter master passphrase" />
+      </div>
+
+      <div class="modal-actions">
+        <button id="btn-modal-cancel" class="btn btn-secondary">Cancel</button>
+        <button id="btn-modal-save" class="btn btn-primary">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="options.js" type="module"></script>
+</body>
+</html>

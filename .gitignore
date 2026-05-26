@@ -1,0 +1,9 @@
+# Generated PNG icons (run icons/generate.sh to rebuild)
+icons/*.png
+
+# macOS
+.DS_Store
+
+# Editor
+.vscode/
+*.swp

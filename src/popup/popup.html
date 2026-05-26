@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AWS Session Manager</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+
+  <!-- ── Header ─────────────────────────────────────────────────────────── -->
+  <header>
+    <div class="header-logo">
+      <img src="../../icons/icon16.png" alt="" width="16" height="16" />
+      <span>AWS Sessions</span>
+    </div>
+    <div class="header-actions">
+      <button id="btn-logout-all" class="btn btn-danger btn-sm" title="Logout all accounts">
+        Logout all
+      </button>
+      <button id="btn-settings" class="btn btn-icon" title="Settings" aria-label="Open settings">⚙️</button>
+    </div>
+  </header>
+
+  <!-- ── Passphrase unlock banner ───────────────────────────────────────── -->
+  <div id="unlock-banner" class="unlock-banner hidden">
+    <p class="unlock-label">🔒 Enter master passphrase to auto-fill passwords</p>
+    <div class="unlock-row">
+      <input type="password" id="passphrase-input" placeholder="Master passphrase"
+             autocomplete="current-password" />
+      <button id="btn-unlock" class="btn btn-primary btn-sm">Unlock</button>
+    </div>
+    <div id="unlock-error" class="error-msg hidden"></div>
+  </div>
+
+  <!-- ── Locked indicator (after unlock) ───────────────────────────────── -->
+  <div id="key-unlocked-bar" class="key-unlocked-bar hidden">
+    <span>🔓 Passphrase unlocked</span>
+    <button id="btn-lock" class="btn btn-secondary btn-sm">Lock</button>
+  </div>
+
+  <!-- ── Account list ───────────────────────────────────────────────────── -->
+  <div id="account-list">
+    <!-- Populated by popup.js -->
+  </div>
+
+  <!-- ── Empty state ────────────────────────────────────────────────────── -->
+  <div id="empty-state" class="empty-state hidden">
+    <p>No accounts configured.</p>
+    <button id="btn-go-settings" class="btn btn-primary btn-sm">Open Settings</button>
+  </div>
+
+  <!-- ── Footer ─────────────────────────────────────────────────────────── -->
+  <footer>
+    <span id="session-count"></span>
+    <button id="btn-refresh" class="btn btn-icon" title="Refresh session status">🔄</button>
+  </footer>
+
+  <script src="popup.js" type="module"></script>
+</body>
+</html>
